@@ -1,0 +1,21 @@
+# Engine settings. Every number in reports/ and the README is produced from these values.
+asof_date: "2025-12-31"
+data:
+  # synthetic: committed fixture in data/fixture/ (no network, used by tests, CI and Docker)
+  # market:    yfinance + FRED cache in data/cache/ (run scripts/download_data.py first)
+  source: synthetic
+  start: "2007-01-03"
+  max_ffill_days: 2
+risk:
+  confidence_var: 0.99
+  confidence_es: 0.975
+  window: 500            # historical simulation window, business days
+  horizon: 1             # days
+  stressed_window: 250
+  ewma_lambda: 0.94
+  mc_scenarios: 20000
+  mc_student_t_dof: 5
+  seed: 20251231
+backtest:
+  days: [250, 500]
+  confidence: 0.99

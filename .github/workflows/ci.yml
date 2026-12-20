@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]"
+      - run: ruff check src tests scripts
+      - run: black --check src tests scripts
+      - run: mypy src
+      - run: pytest -q -m "not pending and not slow"
+
+  # Milestone 6: add a Dockerfile, then uncomment this job.
+  # docker:
+  #   runs-on: ubuntu-latest
+  #   needs: test
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - run: docker build -t market-risk-engine:ci .
+  #     - run: |
+  #         docker run -d --name mre -p 8000:8000 market-risk-engine:ci
+  #         for i in $(seq 1 30); do curl -fs http://127.0.0.1:8000/health && break; sleep 1; done
+  #         curl -fs "http://127.0.0.1:8000/var?method=hs&confidence=0.99&horizon=1"

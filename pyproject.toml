@@ -1,0 +1,83 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mre"
+version = "0.1.0"
+description = "Market risk engine: historical, parametric and Monte Carlo VaR/ES, stressed VaR, attribution, backtesting, served over FastAPI"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Darshan Ahire" }]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "pandas>=2.1",
+    "pyarrow>=14",
+    "pydantic>=2.5",
+    "pyyaml>=6.0",
+    "fastapi>=0.110",
+    "uvicorn>=0.27",
+]
+
+[project.optional-dependencies]
+data = ["yfinance>=0.2.40"]
+reports = ["matplotlib>=3.8"]
+dev = [
+    "pytest>=8.0",
+    "httpx>=0.27",
+    "mypy>=1.10",
+    "ruff>=0.5",
+    "black>=24.0",
+    "matplotlib>=3.8",
+    "pandas-stubs>=2.1",
+    "types-PyYAML>=6.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+mre = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "slow: long-running test (deselect with -m 'not slow')",
+    "m1: Milestone 1 - data, risk factors, pricing",
+    "m2: Milestone 2 - historical simulation VaR and ES",
+    "m3: Milestone 3 - parametric and Monte Carlo VaR",
+    "m4: Milestone 4 - stressed VaR and attribution",
+    "m5: Milestone 5 - backtesting",
+    "m6: Milestone 6 - FastAPI service",
+    "provided: exercises code that ships implemented; always runs",
+    "pending: milestone not yet listed in [tool.mre] completed_milestones (added automatically)",
+]
+
+[tool.mre]
+# Add "m1", "m2", ... here as each milestone passes locally; CI then holds you to it.
+completed_milestones = []
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+packages = ["mre"]
+mypy_path = "src"
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["scipy.*", "yfinance.*", "pyarrow.*", "matplotlib.*"]
+ignore_missing_imports = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]

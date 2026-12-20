@@ -1,0 +1,18 @@
+# Test book. Sizes are USD notionals at the as-of date, so the book is the same
+# whichever data source is used: quantities are notional / spot at the as-of date.
+# Signs: positive notional = long. Losses are reported as positive numbers.
+name: Test book
+positions:
+  - {id: AAPL_long, type: equity, ticker: AAPL, notional: 2000000}
+  - {id: MSFT_long, type: equity, ticker: MSFT, notional: 2000000}
+  - {id: JPM_long, type: equity, ticker: JPM, notional: 1500000}
+  - {id: XOM_short, type: equity, ticker: XOM, notional: -1500000}
+  - {id: SPY_long, type: equity, ticker: SPY, notional: 2500000}
+  # European call on the index ETF; vol = VIX/100 (flat-vol simplification)
+  - {id: SPY_call, type: european_option, underlying: SPY, option_type: call,
+     notional: 4000000, strike_moneyness: 1.0, expiry: "2026-06-19", dividend_yield: 0.013}
+  # 10y Treasury-style bullet, semi-annual coupons, priced off the FRED par curve
+  - {id: UST_10y, type: bond, face: 10000000, coupon: 0.0425, maturity: "2035-11-15"}
+  # 5y pay-fixed swap, single-curve; fixed_rate "par" = par rate at the as-of date
+  - {id: IRS_5y_payfix, type: swap, notional: 15000000, fixed_rate: par, maturity: "2030-12-31",
+     pay_fixed: true}

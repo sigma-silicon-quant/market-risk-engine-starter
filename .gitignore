@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+/build/
+dist/
+.env
+# downloaded vendor data is never committed (licensing)
+data/cache/
+*.csv.download
+# never commit the paid pack
+pack/build/
