@@ -63,5 +63,5 @@ locally, and CI then holds you to it.
 
 ---
 
-Want the full build pack - methodology guide, the 20 interview questions a market risk panel
+Want the full Tailwise Risk build pack - methodology guide, the 20 interview questions a market risk panel
 will ask on this project with model answers, common mistakes, and a code review? → <TOPMATE_LINK>
